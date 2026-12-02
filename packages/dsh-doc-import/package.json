@@ -46,10 +46,10 @@
   "dependencies": {
     "@napi-rs/canvas": "^1.0.8",
     "mammoth": "^1.12.2",
-    "pdfjs-dist": "^6.2.108",
-    "schemastery": "^3.18.0"
+    "pdfjs-dist": "^6.2.108"
   },
   "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.5 <4",
     "react": "^18.2.0"
   },
   "devDependencies": {

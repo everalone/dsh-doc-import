@@ -5,7 +5,11 @@
  * @module dsh-doc-import/config
  */
 
-import z from 'schemastery'
+// Schemastery must come from DSH, not the public `schemastery` package: the
+// host's build wraps `meta.volatile` values in cosmokit `Volatile` references
+// and the Loader's volatile-commit path walks them. A public-package schema
+// leaves nothing to commit, so live preference writes are silently dropped.
+import z from '@deepseek-ai/schemastery'
 
 /** Settings namespace used by the built-in plugin config page. */
 export const DOC_IMPORT_SETTINGS_NAMESPACE = 'doc-import'

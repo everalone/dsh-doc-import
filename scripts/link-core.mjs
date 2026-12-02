@@ -15,6 +15,7 @@ import { join, resolve } from 'node:path'
 
 const CORE_PACKAGES = [
   'cordis',
+  'schemastery',
   'dsh-tools',
   'dsh-home-paths',
   'dsh-credentials',
