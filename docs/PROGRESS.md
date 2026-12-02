@@ -47,7 +47,9 @@
   启动无插件报错；`node scripts/verify-live.mjs` → `MOUNTED ✓ / status ready / LIVE VERIFICATION PASSED`。
 - **环境变更**：`dsh-better-sidebar` 已按用户要求从 `web` profile 卸载（依赖与
   `dsh.profile.bundles` 两条记录都已消失）；原「可选：与 better-sidebar 集成」计划作废。
-- `@linxin666/dsh-web-all` 0.4.21 落后一版（latest 0.4.22），未动。
+- `@linxin666/dsh-web-all` 0.4.21 落后一版（latest 0.4.22），但 0.4.22 要求 DSH
+  `>=0.2.3-alpha.2`，与当前稳定版 0.2.2-rc.5 不兼容，DSH 安装器会直接拒绝；
+  用户决定**保持 0.4.21**，等 DSH 0.2.3 转正后再一起升级。
 
 ### 2026-11-02 · 项目规则可移植性
 
