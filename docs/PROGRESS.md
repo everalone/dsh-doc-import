@@ -9,7 +9,8 @@
 ## 当前状态
 
 - **基准版本**：`main` @ `5799f3d`（v1.1 + 引用头路径补丁 + 三次客户端修复），MIT，仓库 `everalone/dsh-doc-import`
-- **可运行**：host 半 + client 半均完成，本地 `pnpm build` 通过，单测 31 项全绿（含客户端草稿持久化与渲染回归）
+- **可运行**：host 半 + client 半均完成，DSH `0.2.2-rc.5` 下 `pnpm build` 通过，单测 31 项全绿
+  （含客户端草稿持久化与渲染回归），`verify-live.mjs` 活体验收通过
 - **数据**：文档存 `~/.dsh/storages/doc-import/<sha256>/`（`original.bin` / `text.txt` /
   `pages.json` / `meta.json`）；当前 `EXTRACTOR_VERSION = 4`
 - **未验证项**：仅剩一项可选观察——梁神会话首轮贴文档时，模型是否直接 `cat <路径>`
@@ -19,9 +20,7 @@
 
 1. **复杂页视觉重提取**（roadmap 第 1 项，效果/成本比最高）：复杂页判定 → 渲染成图 →
    视觉模型输出 Markdown，复用现有 OCR 通道
-2. 可选：与 `dsh-better-sidebar` 集成（`registerTab` / `registerFileViewer`），
-   把提取全文展示到侧边栏；纯增量，不动现有代码
-3. 可选：离线专业版面引擎（pdfplumber / poppler `pdftotext -layout`）作为可切换引擎
+2. 可选：离线专业版面引擎（pdfplumber / poppler `pdftotext -layout`）作为可切换引擎
 
 ## 需要注意
 
@@ -32,6 +31,28 @@
 ---
 
 ## 会话日志
+
+### 2026-12-02 · 适配 DSH 0.2.2-rc.5（schemastery 换成 DSH 自带）
+
+- **类型检查失败**：`pnpm typecheck` 报 `config.ts(90)` 的 `Schema<DocImportConfig>` 不兼容，
+  链到根因是插件用公共 `schemastery@3.18.0`，而 DSH 0.2.2 自带
+  `@deepseek-ai/schemastery@3.19.0`；两套声明都往全局 `Schemastery` 命名空间合并，
+  于是 `z.object()` 推断出 3.19 的三参 `Schema<…, "plain">`，和 3.18 的两参别名冲突。
+- **修复**：`config.ts` 改为 `import z from '@deepseek-ai/schemastery'`；包清单把
+  `schemastery` 从 dependencies 移到 peerDependencies（`>=3.18.5 <4`，与 DSH 官方插件一致）；
+  `scripts/link-core.mjs` 增加 `schemastery`，每台机器重新跑一次 `node scripts/link-core.mjs`。
+  这不只是类型问题：公共包生成的 schema 不会把 `meta.volatile` 包成 cosmokit `Volatile`，
+  Loader 的 volatile-commit 路径拿不到可提交项，**设置卡里的实时写入会被静默丢弃**。
+- **验证**：`pnpm install` 后 `pnpm build` 通过；`pnpm test` 31/31；`dsh web`（0.2.2-rc.5）
+  启动无插件报错；`node scripts/verify-live.mjs` → `MOUNTED ✓ / status ready / LIVE VERIFICATION PASSED`。
+- **环境变更**：`dsh-better-sidebar` 已按用户要求从 `web` profile 卸载（依赖与
+  `dsh.profile.bundles` 两条记录都已消失）；原「可选：与 better-sidebar 集成」计划作废。
+- `@linxin666/dsh-web-all` 0.4.21 落后一版（latest 0.4.22），未动。
+
+### 2026-11-02 · 项目规则可移植性
+
+- AGENTS 移除固定工作区主入口依赖，明确仓库内路径以项目根为准，`~/.dsh` 属每台机器的本地状态；项目功能、构建和协作约束保持原样。
+- 核对项目文档入口及 `CLAUDE.md` → `AGENTS.md` 引用。此次修改仅涉及规则文档，插件构建、单测和活体验收未重跑；未提交或推送 Git。
 
 ### 2026-09-10 · 知识库体检（neat-freak）
 

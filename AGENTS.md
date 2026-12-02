@@ -6,6 +6,12 @@
 
 ---
 
+## 规则范围
+
+本文中的仓库路径以项目根目录为准；`~/.dsh` 指当前机器用户的 DSH 配置与数据目录。项目规则由本文件维护，当前开发状态见 `docs/PROGRESS.md`，历史迁移记录见 `STATE.md`。
+
+---
+
 ## 项目一句话
 
 DSH（DeepSeek Harness）Web 的 Cordis 双半插件：把 **txt / md / csv / docx / pdf** 拖进对话，
